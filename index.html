@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kur'an-ı Kerim | SANCAKURAN</title>
+    <meta name="description" content="Modern tasarım ile Kur'an-ı Kerim oku, tefsir incele ve Elif-Ba öğren.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo" id="header-logo">
+                    <i class="fa-solid fa-moon"></i>
+                    <h1>Kur'an-ı Kerim</h1>
+                </div>
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="surah-search" placeholder="Sure ara..." autocomplete="off">
+                </div>
+                <div class="theme-toggle" id="theme-toggle">
+                    <i class="fa-solid fa-sun"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-section="surah-list-section">
+                <i class="fa-solid fa-book-quran"></i>
+                <span>Kur'an</span>
+            </div>
+            <div class="nav-item" data-section="elif-ba-section">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Elif-Ba</span>
+            </div>
+            <div class="nav-item" data-section="bookmarks-section">
+                <i class="fa-solid fa-bookmark"></i>
+                <span>Yer İmleri</span>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content-area">
+            <!-- Surah List View -->
+            <section id="surah-list-section" class="active">
+                <div class="section-header">
+                    <div class="hero-banner">
+                        <div class="hero-text">
+                            <h2>Hayırlı Okumalar</h2>
+                            <p>Hakikatın nuru ile kalbinizi aydınlatın.</p>
+                        </div>
+                        <div class="hero-stats" id="quick-stats"></div>
+                    </div>
+                </div>
+                <div class="surah-grid" id="surah-grid">
+                    <div class="loading-state">
+                        <div class="loader"></div>
+                        <p>Yükleniyor...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Elif Ba View -->
+            <section id="elif-ba-section">
+                <div class="section-header">
+                    <div class="hero-banner elif-hero">
+                        <div class="hero-text">
+                            <h2>Elif-Ba Öğreniyorum</h2>
+                            <p>Kur'an okumaya ilk adımı atın.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Elif Ba Navigation -->
+                <div class="elif-ba-tabs">
+                    <button class="elif-tab active" data-tab="letters">Harfler</button>
+                    <button class="elif-tab" data-tab="forms">Başta, Ortada, Sonda</button>
+                    <button class="elif-tab" data-tab="hareke">Harekeler (Cezm, Şedde...)</button>
+                </div>
+
+                <div class="elif-ba-content">
+                    <div id="tab-letters" class="tab-pane active">
+                        <div class="elif-ba-grid" id="elif-ba-grid"></div>
+                    </div>
+                    <div id="tab-forms" class="tab-pane">
+                        <div class="forms-grid" id="forms-grid"></div>
+                    </div>
+                    <div id="tab-hareke" class="tab-pane">
+                        <div class="lesson-selector">
+                            <button class="lesson-btn active" onclick="loadLesson('cezm')">Cezm</button>
+                            <button class="lesson-btn" onclick="loadLesson('sedde')">Şedde</button>
+                            <button class="lesson-btn" onclick="loadLesson('med')">Med (Uzatma)</button>
+                            <button class="lesson-btn" onclick="loadLesson('tenvin')">Tenvin</button>
+                        </div>
+                        <div class="hareke-grid" id="hareke-grid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bookmarks View -->
+            <section id="bookmarks-section">
+                <div class="section-header">
+                    <div class="hero-banner bookmarks-hero">
+                        <div class="hero-text">
+                            <h2>Kaydedilenler</h2>
+                            <p>Favori ayetlerinize buradan ulaşın.</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="bookmarks-container" class="ayah-container"></div>
+            </section>
+
+            <!-- Surah Reading View -->
+            <section id="reading-section">
+                <div class="reading-controls">
+                    <button id="back-to-list" class="btn-back">
+                        <i class="fa-solid fa-arrow-left"></i> Geri
+                    </button>
+                    <div class="surah-info-compact">
+                        <h2 id="current-surah-name">Sure</h2>
+                        <span id="current-surah-desc"></span>
+                    </div>
+                    <div class="reading-settings">
+                        <select id="reading-mode-select" class="mode-select" style="margin-right: 10px; padding: 5px; border-radius: 5px; background: transparent; color: inherit; border: 1px solid rgba(255,255,255,0.2);">
+                            <option value="both" style="color:black;">Ayet + Meal</option>
+                            <option value="arabic" style="color:black;">Sadece Arapça</option>
+                            <option value="translation" style="color:black;">Sadece Meal (Blok)</option>
+                        </select>
+                        <button class="setting-btn" id="toggle-translation" title="Meali Gizle/Göster">
+                            <i class="fa-solid fa-language"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="ayah-container" id="ayah-container"></div>
+            </section>
+        </main>
+
+        <!-- Audio Player -->
+        <div class="audio-player-bar" id="audio-player">
+            <div class="player-content">
+                <div class="ayah-info">
+                    <span id="player-ayah-number"></span>
+                    <p id="player-ayah-text"></p>
+                </div>
+                <div class="player-controls">
+                    <button id="prev-ayah"><i class="fa-solid fa-backward-step"></i></button>
+                    <button id="btn-play-pause" class="btn-main-play"><i class="fa-solid fa-play"></i></button>
+                    <button id="next-ayah"><i class="fa-solid fa-forward-step"></i></button>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <button id="close-player" class="btn-close-player"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <audio id="main-audio"></audio>
+        </div>
+
+        <!-- Tefsir Modal -->
+        <div id="tefsir-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header-row">
+                    <h2 id="modal-ayah-title">Tefsir</h2>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div id="modal-tefsir-text">Yükleniyor...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
